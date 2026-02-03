@@ -1,0 +1,9 @@
+// Add at line 228
+if (data.data && data.data.code === 'PAYMENT_SUCCESS') {
+    alert('Payment Success Detected!');
+    showPreparingAnimation();
+    setTimeout(() => {
+        closePreparingModal();
+        showSuccess();
+    }, 8000);
+}

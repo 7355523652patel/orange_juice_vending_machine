@@ -1,0 +1,28 @@
+{
+  "name": "stripe-payment-gateway-testing",
+  "version": "1.0.0",
+  "description": "Payment Gateway Testing with Stripe and PhonePe - Tauri Kiosk App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "tauri:build:rpi": "tauri build --target aarch64-unknown-linux-gnu"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@tauri-apps/api": "^1.6.0",
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "sha256": "^0.2.0",
+    "stripe": "^17.5.0",
+    "uniqid": "^5.4.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^1.6.11"
+  }
+}

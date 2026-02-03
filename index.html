@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stripe Payment Gateway Testing</title>
+    <meta name="description" content="Test Stripe payment gateway integration in test mode with a beautiful, modern interface">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#logo-gradient)"/>
+                    <path d="M20 10L28 15V25L20 30L12 25V15L20 10Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20 20L28 15M20 20L12 15M20 20V30" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#6366F1"/>
+                            <stop offset="1" stop-color="#8B5CF6"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Stripe Payment Tester</h1>
+            </div>
+            <div class="test-mode-badge">
+                <span class="pulse-dot"></span>
+                Test Mode
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="payment-section">
+                <div class="section-header">
+                    <h2>Payment Details</h2>
+                    <p>Enter your test payment information below</p>
+                </div>
+
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label for="amount">Amount (USD)</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input type="number" id="amount" name="amount" value="50.00" step="0.01" min="0.50" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="card-element">Card Information</label>
+                        <div id="card-element" class="card-element"></div>
+                        <div id="card-errors" class="error-message"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Cardholder Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-button" class="submit-button">
+                        <span class="button-text">Process Payment</span>
+                        <span class="button-loader"></span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="info-section">
+                <div class="info-card">
+                    <h3>Test Card Numbers</h3>
+                    <div class="test-cards">
+                        <div class="test-card-item" data-card="4242424242424242">
+                            <div class="card-icon success">✓</div>
+                            <div class="card-details">
+                                <div class="card-number">4242 4242 4242 4242</div>
+                                <div class="card-label">Visa - Success</div>
+                            </div>
+                            <button class="copy-btn" onclick="copyCard('4242424242424242')">Copy</button>
+                        </div>
+                        <div class="test-card-item" data-card="4000002500003155">
+                            <div class="card-icon auth">🔐</div>
+                            <div class="card-details">
+                                <div class="card-number">4000 0025 0000 3155</div>
+                                <div class="card-label">Visa - 3D Secure</div>
+                            </div>
+                            <button class="copy-btn" onclick="copyCard('4000002500003155')">Copy</button>
+                        </div>
+                        <div class="test-card-item" data-card="4000000000000002">
+                            <div class="card-icon error">✕</div>
+                            <div class="card-details">
+                                <div class="card-number">4000 0000 0000 0002</div>
+                                <div class="card-label">Visa - Declined</div>
+                            </div>
+                            <button class="copy-btn" onclick="copyCard('4000000000000002')">Copy</button>
+                        </div>
+                    </div>
+                    <div class="info-note">
+                        <strong>Note:</strong> Use any future expiry date (e.g., 12/34) and any 3-digit CVC
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Transaction History</h3>
+                    <div id="transaction-history" class="transaction-history">
+                        <div class="empty-state">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+                                <path d="M24 16V24L28 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <p>No transactions yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="result-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modal-icon"></div>
+            <h2 id="modal-title"></h2>
+            <p id="modal-message"></p>
+            <div id="modal-details" class="modal-details"></div>
+            <button onclick="closeModal()" class="modal-button">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

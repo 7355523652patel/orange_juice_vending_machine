@@ -1,0 +1,51 @@
+/* Failure Modal */
+.failure-backdrop {
+    background: rgba(229, 62, 62, 0.1);
+}
+
+.failure-card {
+    text-align: center;
+}
+
+.failure-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 2rem;
+    color: #E53E3E;
+    animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.failure-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #E53E3E;
+}
+
+.failure-subtitle {
+    color: var(--text-gray);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.failure-message-box {
+    background: #FEF2F2;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    box-shadow: 0 5px 20px rgba(229, 62, 62, 0.1);
+    border: 1px solid #FEE2E2;
+}
+
+.failure-emoji {
+    font-size: 2rem;
+}
+
+.failure-text {
+    font-weight: 600;
+    color: #991B1B;
+}

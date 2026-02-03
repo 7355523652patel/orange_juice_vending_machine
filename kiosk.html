@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Juice Vending Machine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="kiosk-styles.css?v=14">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <section id="hero-section" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-icon">🍊</div>
+            <h1 class="hero-title">Fresh Orange Juice</h1>
+            <p class="hero-subtitle">100% Real Oranges • No Preservatives</p>
+            <h2 class="hero-price">Starting at ₹80</h2>
+            <button class="cta-button" onclick="showProductSelection()">TAP TO START</button>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-text">Hygienic</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🍊</div>
+                    <div class="feature-text">Freshly Squeezed</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-text">Ready in 30s</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Selection Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeProductModal()">✕</button>
+            <h2 class="modal-title">Select Your Juice</h2>
+
+            <div class="product-options">
+                <div class="product-option" onclick="selectProduct(1)">
+                    <div class="product-option-icon">🍊</div>
+                    <div class="product-option-name">Fresh Orange</div>
+                    <div class="product-option-price">$4.99</div>
+                </div>
+                <div class="product-option" onclick="selectProduct(2)">
+                    <div class="product-option-icon">🥭</div>
+                    <div class="product-option-name">Tropical Mango</div>
+                    <div class="product-option-price">$5.49</div>
+                </div>
+                <div class="product-option" onclick="selectProduct(3)">
+                    <div class="product-option-icon">🍎</div>
+                    <div class="product-option-name">Golden Apple</div>
+                    <div class="product-option-price">$4.49</div>
+                </div>
+                <div class="product-option" onclick="selectProduct(4)">
+                    <div class="product-option-icon">🍹</div>
+                    <div class="product-option-name">Mixed Fruit</div>
+                    <div class="product-option-price">$5.99</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quantity Selection Modal -->
+    <div id="quantity-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeQuantityModal()">✕</button>
+            <h2 class="modal-title">Select Number of Cups</h2>
+
+            <div class="quantity-selector">
+                <button class="quantity-btn-circle" onclick="decreaseQuantity()">−</button>
+                <div class="quantity-display-large">
+                    <span id="quantity-number">1</span>
+                    <span class="quantity-label">Cup</span>
+                </div>
+                <button class="quantity-btn-circle" onclick="increaseQuantity()">+</button>
+            </div>
+
+            <div class="total-box">
+                <span>Total:</span>
+                <span class="total-amount" id="quantity-total">₹80</span>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="proceedToPayment()">Proceed to Pay</button>
+                <button class="btn-secondary" onclick="closeQuantityModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Method Modal -->
+    <div id="payment-method-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-card">
+            <div class="order-summary-card">
+                <div class="summary-icon">🥤</div>
+                <h3 class="summary-title">Order Summary</h3>
+                <p class="summary-quantity" id="summary-quantity">1 Cup</p>
+                <div class="summary-total-box">
+                    <span>Total Amount:</span>
+                    <span class="summary-total" id="summary-total">₹80</span>
+                </div>
+            </div>
+
+            <h3 class="section-title">Select Payment Method</h3>
+
+            <div class="payment-methods">
+                <div class="payment-method" onclick="selectPaymentMethod('upi')">
+                    <div class="payment-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+                            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+                            <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+                        </svg>
+                    </div>
+                    <div class="payment-name">UPI / PhonePe</div>
+                </div>
+                <div class="payment-method active" onclick="selectPaymentMethod('card')">
+                    <div class="payment-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="5" width="20" height="14" rx="2" />
+                            <line x1="2" y1="10" x2="22" y2="10" />
+                        </svg>
+                    </div>
+                    <div class="payment-name">Card</div>
+                </div>
+                <div class="payment-method" onclick="selectPaymentMethod('cash')">
+                    <div class="payment-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="7" width="20" height="10" rx="2" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </div>
+                    <div class="payment-name">Cash</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Payment Modal -->
+    <div id="card-payment-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeCardPaymentModal()">✕</button>
+            <h2 class="modal-title">Enter Card Details</h2>
+
+            <form id="payment-form">
+                <div class="form-group">
+                    <label>Card Information</label>
+                    <div id="card-element" class="card-input"></div>
+                    <div id="card-errors" class="error-text"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="customer-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="customer-email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="pay-button">
+                    <span class="button-text">Pay Now</span>
+                    <span class="button-loader"></span>
+                </button>
+            </form>
+
+            <div class="test-card-hint">
+                <p>💳 Test Card: 4242 4242 4242 4242 | Exp: 12/34 | CVC: 123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preparing Modal -->
+    <div id="preparing-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-card preparing-card">
+            <div class="preparing-icon">💧</div>
+            <h2 class="preparing-title">Preparing Your Fresh Juice</h2>
+            <p class="preparing-subtitle">Please wait while we make your order...</p>
+
+            <div class="progress-steps">
+                <div class="progress-step active" id="step-1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Washing oranges</div>
+                </div>
+                <div class="progress-step" id="step-2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Cutting</div>
+                </div>
+                <div class="progress-step" id="step-3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Squeezing</div>
+                </div>
+                <div class="progress-step" id="step-4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Pouring juice</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-percentage" id="progress-percentage">0%</div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-backdrop success-backdrop"></div>
+        <div class="modal-card success-card">
+            <div class="success-icon">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M9 12l2 2 4-4" />
+                </svg>
+            </div>
+            <h2 class="success-title">Your Fresh Juice is Ready!</h2>
+            <p class="success-subtitle">Please collect your cup</p>
+
+            <div class="success-message-box">
+                <span class="success-emoji">🍊</span>
+                <span class="success-text">Enjoy your fresh orange juice!</span>
+            </div>
+
+            <button class="btn-primary" onclick="resetKiosk()">Done</button>
+        </div>
+    </div>
+
+    <!-- Failure Modal -->
+    <div id="failure-modal" class="modal">
+        <div class="modal-backdrop failure-backdrop"></div>
+        <div class="modal-card failure-card">
+            <div class="failure-icon">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="15" y1="9" x2="9" y2="15" />
+                    <line x1="9" y1="9" x2="15" y2="15" />
+                </svg>
+            </div>
+            <h2 class="failure-title">Payment Failed</h2>
+            <p class="failure-subtitle" id="failure-message">Something went wrong with your payment</p>
+
+            <div class="failure-message-box">
+                <span class="failure-emoji">⚠️</span>
+                <span class="failure-text">Please try again or use a different payment method</span>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="retryPayment()">Try Again</button>
+                <button class="btn-secondary" onclick="cancelPayment()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="arduino-integration.js"></script>
+    <script src="kiosk-script.js?v=18"></script>
+</body>
+
+</html>
